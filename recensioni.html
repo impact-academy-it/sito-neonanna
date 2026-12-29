@@ -86,7 +86,7 @@
     .rec .card{padding:22px}
     .rec .cta{padding:44px 24px;margin:40px 0 48px}
   }
-  @media print{ .rec .agebar,.rec .filters,.rec .topbar,.rec .totop{display:none} .rec .card{break-inside:avoid;box-shadow:none;border:1px solid var(--color-divider)} }
+  @media print{ .rec .agebar,.rec .filters,.rec .topbar,.rec .floating{display:none} .rec .card{break-inside:avoid;box-shadow:none;border:1px solid var(--color-divider)} }
   #eta-0-8:checked ~ main .card:not([data-band="0-8"]){display:none}
   #eta-0-8:checked ~ main .theme:not(:has(.card[data-band="0-8"])) .empty-note{display:block}
   #eta-9-12:checked ~ main .card:not([data-band="9-12"]){display:none}
@@ -116,8 +116,9 @@
   .rec .varrows button{width:44px;height:44px;border-radius:999px;border:1px solid var(--color-accent-300);background:var(--color-neutral-100);color:var(--color-accent-700);font-size:18px;cursor:pointer}
   .rec .vrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:0 0 14px}
   .rec .vrow li{flex:0 0 260px;scroll-snap-align:start}
-  .rec .video{position:relative;display:block;aspect-ratio:3/2;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-neutral-200);box-shadow:var(--shadow-sm)}
-  .rec .video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rec .video{position:relative;display:block;text-decoration:none}
+  .rec .vmedia{position:relative;display:block;aspect-ratio:3/2;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-neutral-200);box-shadow:var(--shadow-sm)}
+  .rec .vmedia>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .rec .vshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,#33251f 35%,transparent) 68%,color-mix(in srgb,#33251f 88%,transparent) 100%)}
   .rec .vplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:999px;background:var(--color-bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md)}
   .rec .vlogo{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:999px;background:var(--color-bg);display:flex;align-items:center;justify-content:center}
@@ -148,13 +149,30 @@
   .rec .agebar .lbl{font-size:14px;font-weight:700;color:var(--color-neutral-700)}
   .rec .agebar .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
   .rec .agebar label{flex:none;cursor:pointer;font-size:14px;font-weight:600;border:1px solid var(--color-accent-300);border-radius:999px;padding:7px 15px;background:var(--color-neutral-100);color:var(--color-neutral-800)}
-  .rec .theme,.rec .card{scroll-margin-top:68px}
+  .rec .theme,.rec .card{scroll-margin-top:108px}
   .rec .topbar{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--color-neutral-100);border-bottom:1px solid var(--color-divider)}
   .rec .topbar[hidden],.rec .totop[hidden]{display:none}
   .rec .topbar div{display:flex;gap:8px;overflow-x:auto;justify-content:safe center;padding:10px 16px;scrollbar-width:none}
   .rec .topbar a{flex:none;white-space:nowrap;font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--color-accent-300);border-radius:999px;padding:7px 14px;color:var(--color-neutral-800)}
   .rec .topbar a[aria-current]{background:var(--color-accent-700);border-color:var(--color-accent-700);color:var(--color-neutral-100)}
-  .rec .totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;background:var(--color-accent-900);color:var(--color-neutral-100);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:var(--shadow-md)}
+  .rec .floating{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px}
+  .rec .totop[hidden],.rec .tostart[hidden]{display:none}
+  .rec .tostart{background:var(--color-neutral-100);border:1px solid var(--color-accent-700);color:var(--color-accent-900);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:11px 16px;box-shadow:var(--shadow-md)}
+  .rec .topbar .bar-ages{padding-top:0;gap:6px}
+  .rec .bar-ages button{flex:none;white-space:nowrap;font:inherit;font-size:12.5px;font-weight:600;border:0;border-radius:999px;padding:5px 11px;background:var(--color-accent-100);color:var(--color-neutral-800);cursor:pointer}
+  .rec .bar-ages button[aria-pressed="true"]{background:var(--color-accent-900);color:var(--color-neutral-100)}
+  .rec .totop{background:var(--color-accent-900);color:var(--color-neutral-100);font-size:14px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 18px;box-shadow:var(--shadow-md)}
+  @media (max-width:600px){
+    .rec .vrow{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:calc(46% - 5px);gap:14px 10px;scroll-snap-type:x proximity}
+    .rec .vrow li{min-width:0}
+    .rec .vmedia{border-radius:14px}
+    .rec .vshade{display:none}
+    .rec .vplay{width:30px;height:30px;top:50%}
+    .rec .vlogo{width:20px;height:20px;top:5px;left:5px}
+    .rec .vlogo img{height:11px}
+    .rec .vquote{position:static;display:block;padding:6px 0 0;text-align:left;color:var(--color-neutral-800);font-size:12px;line-height:1.35}
+    .rec .vname{margin-top:3px;font-size:11.5px;color:var(--color-neutral-700)}
+  }
   @media (max-width:860px){
     .rec .filters h2{font-size:26px}
     .rec .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -210,108 +228,131 @@
 <ul class="vrow">
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=411lPNR53y8" data-id="411lPNR53y8" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Veronica, mamma di Sofia · 7 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/411lPNR53y8/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Ha iniziato a dormire fin dalla prima notte»</span>
 </a>
 <div class="vname">Veronica, mamma di Sofia · 7 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=GxquK2aYAEI" data-id="GxquK2aYAEI" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Elena, mamma di Nicolò · 8 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/GxquK2aYAEI/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 22%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Una svolta nella nostra esperienza come genitori»</span>
 </a>
 <div class="vname">Elena, mamma di Nicolò · 8 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=Zhz5Zw1faLg" data-id="Zhz5Zw1faLg" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Tiziana, mamma di Emma · 6 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/Zhz5Zw1faLg/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«La mia bambina dorme 11 ore a notte»</span>
 </a>
 <div class="vname">Tiziana, mamma di Emma · 6 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=C-EmfuITSW8" data-id="C-EmfuITSW8" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Sabra, mamma di Eva · 12 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/C-EmfuITSW8/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Ora dorme 11 ore filate»</span>
 </a>
 <div class="vname">Sabra, mamma di Eva · 12 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=W5J67_MeI5A" data-id="W5J67_MeI5A" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Elena, mamma di Giulio · 9 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/W5J67_MeI5A/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Ha iniziato a dormire 12 ore di fila»</span>
 </a>
 <div class="vname">Elena, mamma di Giulio · 9 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=7xbC_X9wFIo" data-id="7xbC_X9wFIo" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Chiara, mamma di Alba · 7 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/7xbC_X9wFIo/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«La situazione si è ribaltata in due sole notti»</span>
 </a>
 <div class="vname">Chiara, mamma di Alba · 7 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=bOFmUmoIHdk" data-id="bOFmUmoIHdk" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Silvia, mamma di Tommaso · 7 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/bOFmUmoIHdk/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 65%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Le notti tranquille sono possibili»</span>
 </a>
 <div class="vname">Silvia, mamma di Tommaso · 7 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=kvjnXJ9kHlw" data-id="kvjnXJ9kHlw" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Cristina, mamma di Elia · 12 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/kvjnXJ9kHlw/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 45%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Alla terza notte ha dormito tutta la notte»</span>
 </a>
 <div class="vname">Cristina, mamma di Elia · 12 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=ymrfs_Vb_Jk" data-id="ymrfs_Vb_Jk" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Michela, mamma di Alberto · 16 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/ymrfs_Vb_Jk/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 42%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Non esistono bambini più bravi o meno bravi nel sonno»</span>
 </a>
 <div class="vname">Michela, mamma di Alberto · 16 mesi</div>
 </li>
 <li>
 <a class="video" href="https://www.youtube.com/watch?v=8W1qzy3g16U" data-id="8W1qzy3g16U" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Erika, mamma di Noemi · 7 mesi">
+<span class="vmedia">
 <img src="https://i.ytimg.com/vi/8W1qzy3g16U/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
 <span class="vshade"></span>
 <span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
 <span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+</span>
 <span class="vquote">«Dopo poche notti ha iniziato a dormire tutta la notte»</span>
 </a>
 <div class="vname">Erika, mamma di Noemi · 7 mesi</div>
 </li>
 </ul>
 </section>
-<nav class="topbar" id="topbar" aria-label="Vai a un tema" hidden><div><a href="#risvegli">Risvegli</a><a href="#braccio-seno">Braccio e seno</a><a href="#pisolini">Pisolini</a><a href="#lettino">Lettino</a><a href="#gia-provato">Già provato altro</a><a href="#generale">Altre storie</a></div></nav>
-<a class="totop" id="totop" href="#temi" hidden>↑ Torna ai temi</a>
+<nav class="topbar" id="topbar" aria-label="Vai a un tema" hidden><div><a href="#risvegli">Risvegli</a><a href="#braccio-seno">Braccio e seno</a><a href="#pisolini">Pisolini</a><a href="#lettino">Lettino</a><a href="#gia-provato">Già provato altro</a><a href="#generale">Altre storie</a></div><div class="bar-ages" role="group" aria-label="Filtra per età del bimbo"><button type="button" data-eta="eta-tutte" aria-pressed="true">Tutte le età</button><button type="button" data-eta="eta-0-8" aria-pressed="false">0-8 mesi</button><button type="button" data-eta="eta-9-12" aria-pressed="false">9-12 mesi</button><button type="button" data-eta="eta-13-23" aria-pressed="false">13-23 mesi</button><button type="button" data-eta="eta-2anni" aria-pressed="false">2 anni e più</button><button type="button" data-eta="eta-nd" aria-pressed="false">Età non indicata</button></div></nav>
+<div class="floating">
+<a class="tostart" id="tostart" href="#top" hidden>↑ Torna su</a>
+<a class="totop" id="totop" href="#temi" hidden>Torna ai temi</a>
+</div>
 <dialog class="vdialog" id="vdialog" aria-label="Video testimonianza">
 <button type="button" class="vclose" aria-label="Chiudi il video">✕</button>
 <div class="vframe"></div>
@@ -880,7 +921,7 @@
           var open = quote.classList.toggle('clamped') === false;
           button.textContent = open ? 'Mostra meno' : 'Leggi tutto';
           button.setAttribute('aria-expanded', String(open));
-          if (!open && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: 'start', behavior: 'instant' });
+          if (!open && card.getBoundingClientRect().top < 100) card.scrollIntoView({ block: 'start', behavior: 'instant' });
         });
       } else if (!long && button) {
         button.remove();
@@ -907,6 +948,8 @@
   var up = document.getElementById('totop');
   var row = bar.firstElementChild;
   var links = row.querySelectorAll('a');
+  var ageRow = bar.querySelector('.bar-ages');
+  var start = document.getElementById('tostart');
   var ages = document.querySelector('.rec .agebar');
   var main = document.querySelector('.rec main');
   var themes = document.querySelectorAll('.rec .theme');
@@ -916,9 +959,10 @@
     waiting = false;
     var show = ages.getBoundingClientRect().bottom < 0 && main.getBoundingClientRect().bottom > 160;
     bar.hidden = up.hidden = !show;
+    start.hidden = window.scrollY < window.innerHeight;
     if (!show) { current = null; return; }
     var id = themes[0].id;
-    themes.forEach(function (s) { if (s.getBoundingClientRect().top <= 120) id = s.id; });
+    themes.forEach(function (s) { if (s.getBoundingClientRect().top <= 150) id = s.id; });
     if (id === current) return;
     current = id;
     links.forEach(function (a) {
@@ -941,8 +985,23 @@
         var n = document.querySelectorAll('#' + el.dataset.theme + ' article' + only).length;
         el.textContent = n + (n === 1 ? ' storia' : ' storie');
       });
+      ageRow.querySelectorAll('button').forEach(function (b) {
+        var on = b.dataset.eta === r.id;
+        b.setAttribute('aria-pressed', String(on));
+        if (on) ageRow.scrollLeft = b.offsetLeft - (ageRow.clientWidth - b.offsetWidth) / 2;
+      });
       later();
     });
+  });
+  /* age buttons in the bar: filter and stay on the theme being read */
+  ageRow.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    var radio = document.getElementById(b.dataset.eta), theme = current;
+    if (radio.checked) return;
+    radio.checked = true;
+    radio.dispatchEvent(new Event('change'));
+    if (theme) document.getElementById(theme).scrollIntoView({ behavior: 'instant' });
   });
   update();
 })();

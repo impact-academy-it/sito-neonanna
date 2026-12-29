@@ -1,3 +1,15 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/testimonianze",
+      "destination": "/recensioni",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonianze.html",
+      "destination": "/recensioni",
+      "statusCode": 301
+    }
+  ]
 }

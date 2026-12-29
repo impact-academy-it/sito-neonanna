@@ -61,7 +61,7 @@
   .rec .note{font-size:14px;color:var(--color-neutral-700);margin:10px 0 0}
   .rec .themenav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:18px 0 6px}
   .rec .themenav a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--color-accent-300);border-radius:999px;padding:8px 16px;background:var(--color-neutral-100);color:var(--color-neutral-800)}
-  .rec input[name=eta]{position:absolute;opacity:0;pointer-events:none}
+  .rec input[name=eta]{position:fixed;top:0;left:0;opacity:0;pointer-events:none}
   .rec .agebar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding-top:14px;padding-bottom:8px}
   .rec .agebar .lbl{font-size:14px;font-weight:700;color:var(--color-neutral-700);margin-right:4px}
   .rec .agebar label{cursor:pointer;font-size:14px;font-weight:600;border:1px solid var(--color-accent-300);border-radius:999px;padding:7px 15px;background:var(--color-neutral-100);color:var(--color-neutral-800)}
@@ -114,6 +114,34 @@
 #eta-13-23:focus-visible ~ .agebar label[for="eta-13-23"],
 #eta-2anni:focus-visible ~ .agebar label[for="eta-2anni"],
 #eta-nd:focus-visible ~ .agebar label[for="eta-nd"]{outline:2px solid var(--color-accent);outline-offset:2px}
+  .rec .videos{padding-top:40px}
+  .rec .highlights{padding-top:32px;padding-bottom:40px}
+  .rec .videos h2,.rec .highlights h2{font-size:34px;line-height:1.15;margin:0 0 10px}
+  .rec .highlights h2{margin-bottom:24px}
+  .rec .vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .rec .varrows:not([hidden]){display:flex;gap:8px;margin-bottom:24px}
+  .rec .varrows button{width:44px;height:44px;border-radius:999px;border:1px solid var(--color-accent-300);background:var(--color-neutral-100);color:var(--color-accent-700);font-size:18px;cursor:pointer}
+  .rec .vrow{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;list-style:none;margin:0;padding:0 0 14px}
+  .rec .vrow li{flex:0 0 260px;scroll-snap-align:start}
+  .rec .video{position:relative;display:block;aspect-ratio:3/2;border-radius:var(--radius-lg);overflow:hidden;background:var(--color-neutral-200);box-shadow:var(--shadow-sm)}
+  .rec .video>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .rec .vshade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,color-mix(in srgb,#33251f 35%,transparent) 68%,color-mix(in srgb,#33251f 88%,transparent) 100%)}
+  .rec .vplay{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:999px;background:var(--color-bg);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow-md)}
+  .rec .vlogo{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:999px;background:var(--color-bg);display:flex;align-items:center;justify-content:center}
+  .rec .vlogo img{height:14px;width:auto}
+  .rec .vquote{position:absolute;left:0;right:0;bottom:0;padding:8px 9px 9px;font-size:11.5px;line-height:1.32;color:#fff;font-style:italic;text-align:center}
+  .rec .vname{margin-top:10px;font-size:14px;font-weight:700;line-height:1.3}
+  .rec .filters{border-top:1px solid var(--color-divider);padding-top:14px}
+  .vdialog{border:0;padding:0;background:transparent;overflow:visible;width:min(420px,calc(100vw - 48px),calc(82vh * 9 / 16))}
+  .vdialog::backdrop{background:rgba(51,37,31,.92)}
+  .vframe{aspect-ratio:9/16;border-radius:var(--radius-lg);overflow:hidden;background:#000}
+  .vframe iframe{display:block;width:100%;height:100%;border:0}
+  .vclose{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+  @media (max-width:860px){
+    .rec .vrow li{flex-basis:74%}
+    .rec .varrows:not([hidden]){display:none}
+    .rec .videos h2,.rec .highlights h2{font-size:28px}
+  }
 </style>
 </head>
 <body>
@@ -135,7 +163,6 @@
         <a href="/metodo" style="color:var(--color-text);text-decoration:none">Il metodo</a>
         <a href="/percorso" style="color:var(--color-text);text-decoration:none">I percorsi</a>
         <a href="/casi-studio" style="color:var(--color-text);text-decoration:none">Casi studio</a>
-        <a href="/testimonianze" style="color:var(--color-text);text-decoration:none">Testimonianze</a>
         <a href="/recensioni" style="color:var(--color-text);text-decoration:none">Recensioni</a>
         <a href="/faq" style="color:var(--color-text);text-decoration:none">FAQ</a>
       </nav>
@@ -144,7 +171,6 @@
   </header>
 
 <div class="rec">
-<input type="radio" name="eta" id="eta-tutte" checked><input type="radio" name="eta" id="eta-0-8"><input type="radio" name="eta" id="eta-9-12"><input type="radio" name="eta" id="eta-13-23"><input type="radio" name="eta" id="eta-2anni"><input type="radio" name="eta" id="eta-nd">
 <div class="wrap hero">
 <div class="eyebrow">Recensioni</div>
 <h1>Recensioni NeoNanna: cosa dicono le famiglie di Debora Azzalin, consulente del sonno infantile</h1>
@@ -152,6 +178,165 @@
 <p class="lead">Vuoi leggerle direttamente su Facebook? <a href="https://www.facebook.com/NeoNannaDolceDormire/reviews" target="_blank" rel="noopener">Vai alle recensioni sulla pagina Facebook</a>.</p>
 <a class="btn" href="https://masterclass.neonanna.it">Guarda le videolezioni gratuite</a>
 <p class="note">Gratuite, senza impegno. Guardale quando vuoi.</p>
+</div>
+<section class="wrap videos" aria-labelledby="h-video">
+<div class="vhead">
+<div>
+<h2 id="h-video">Le famiglie si raccontano in video</h2>
+<p class="theme-intro">I video sono registrazioni dei genitori a percorso finito.</p>
+</div>
+<div class="varrows" hidden><button type="button" data-dir="-1" aria-label="Video precedenti">←</button><button type="button" data-dir="1" aria-label="Video successivi">→</button></div>
+</div>
+<ul class="vrow">
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=411lPNR53y8" data-id="411lPNR53y8" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Veronica, mamma di Sofia · 7 mesi">
+<img src="https://i.ytimg.com/vi/411lPNR53y8/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Ha iniziato a dormire fin dalla prima notte»</span>
+</a>
+<div class="vname">Veronica, mamma di Sofia · 7 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=GxquK2aYAEI" data-id="GxquK2aYAEI" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Elena, mamma di Nicolò · 8 mesi">
+<img src="https://i.ytimg.com/vi/GxquK2aYAEI/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 22%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Una svolta nella nostra esperienza come genitori»</span>
+</a>
+<div class="vname">Elena, mamma di Nicolò · 8 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=Zhz5Zw1faLg" data-id="Zhz5Zw1faLg" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Tiziana, mamma di Emma · 6 mesi">
+<img src="https://i.ytimg.com/vi/Zhz5Zw1faLg/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«La mia bambina dorme 11 ore a notte»</span>
+</a>
+<div class="vname">Tiziana, mamma di Emma · 6 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=C-EmfuITSW8" data-id="C-EmfuITSW8" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Sabra, mamma di Eva · 12 mesi">
+<img src="https://i.ytimg.com/vi/C-EmfuITSW8/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Ora dorme 11 ore filate»</span>
+</a>
+<div class="vname">Sabra, mamma di Eva · 12 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=W5J67_MeI5A" data-id="W5J67_MeI5A" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Elena, mamma di Giulio · 9 mesi">
+<img src="https://i.ytimg.com/vi/W5J67_MeI5A/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Ha iniziato a dormire 12 ore di fila»</span>
+</a>
+<div class="vname">Elena, mamma di Giulio · 9 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=7xbC_X9wFIo" data-id="7xbC_X9wFIo" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Chiara, mamma di Alba · 7 mesi">
+<img src="https://i.ytimg.com/vi/7xbC_X9wFIo/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«La situazione si è ribaltata in due sole notti»</span>
+</a>
+<div class="vname">Chiara, mamma di Alba · 7 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=bOFmUmoIHdk" data-id="bOFmUmoIHdk" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Silvia, mamma di Tommaso · 7 mesi">
+<img src="https://i.ytimg.com/vi/bOFmUmoIHdk/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 65%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Le notti tranquille sono possibili»</span>
+</a>
+<div class="vname">Silvia, mamma di Tommaso · 7 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=kvjnXJ9kHlw" data-id="kvjnXJ9kHlw" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Cristina, mamma di Elia · 12 mesi">
+<img src="https://i.ytimg.com/vi/kvjnXJ9kHlw/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 45%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Alla terza notte ha dormito tutta la notte»</span>
+</a>
+<div class="vname">Cristina, mamma di Elia · 12 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=ymrfs_Vb_Jk" data-id="ymrfs_Vb_Jk" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Michela, mamma di Alberto · 16 mesi">
+<img src="https://i.ytimg.com/vi/ymrfs_Vb_Jk/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 42%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Non esistono bambini più bravi o meno bravi nel sonno»</span>
+</a>
+<div class="vname">Michela, mamma di Alberto · 16 mesi</div>
+</li>
+<li>
+<a class="video" href="https://www.youtube.com/watch?v=8W1qzy3g16U" data-id="8W1qzy3g16U" target="_blank" rel="noopener" aria-label="Guarda la video testimonianza di Erika, mamma di Noemi · 7 mesi">
+<img src="https://i.ytimg.com/vi/8W1qzy3g16U/oardefault.jpg" alt="" loading="lazy" style="object-position:50% 29%">
+<span class="vshade"></span>
+<span class="vplay"><svg width="15" height="15" viewBox="0 0 24 24" fill="var(--color-accent-700)" aria-hidden="true"><path d="M8 5l12 7-12 7z"></path></svg></span>
+<span class="vlogo"><img src="assets/logo-neonanna-icon.png" alt=""></span>
+<span class="vquote">«Dopo poche notti ha iniziato a dormire tutta la notte»</span>
+</a>
+<div class="vname">Erika, mamma di Noemi · 7 mesi</div>
+</li>
+</ul>
+</section>
+<dialog class="vdialog" id="vdialog" aria-label="Video testimonianza">
+<button type="button" class="vclose" aria-label="Chiudi il video">✕</button>
+<div class="vframe"></div>
+</dialog>
+<section class="wrap highlights" aria-labelledby="h-evidenza">
+<h2 id="h-evidenza">In evidenza</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Da 6-8 risvegli a 10 ore di fila</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«Si svegliava in continuazione, anche 6, 7, 8 volte a notte, alcune volte già dopo 45 minuti. Ora dorme 10/11 ore a notte senza risvegli. Debora è stata una presenza fondamentale: senza di lei non ce l'avrei fatta.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Virginia, mamma di Antonio (8 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Si svegliava ogni ora, ora dorme tutta la notte</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«Erano più di 3 mesi che le nostre notti erano interminabili. Oggi Riccardo si addormenta serenamente da solo nel suo lettino in pochi minuti e dorme tutta la notte. La nostra vita è cambiata completamente.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Martina, mamma di Riccardo (8 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Autonoma dal terzo giorno</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«Prima passavamo ore con lei in braccio. Dal terzo giorno di percorso si è addormentata da sola nella sua cameretta e ha dormito tutta la notte senza un risveglio. Ora gestisce i risvegli in autonomia.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Alice, mamma di Zoe (6 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Parla anche un papà</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«Nostro figlio si svegliava circa 7 volte a notte e voleva essere riaddormentato in braccio o con il seno. Grazie a Debora la nostra famiglia è tornata a dormire serenamente e abbiamo ritrovato anche del tempo per noi.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Valerio, papà di Edoardo (10 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">«Siamo rinati»</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«Ero sfinita, priva di forze e completamente scoraggiata. Oggi ho ritrovato l'energia e la voglia di essere mamma. Molte notti mia figlia nemmeno si risveglia più dalla messa a nanna.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Cecilia, mamma di Elena (11 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+      <div class="hl" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="color:var(--color-accent);letter-spacing:2px">★★★★★</div>
+        <div style="font-family:var(--font-heading);font-size:22px;line-height:1.2">Un percorso costruito su misura</div>
+        <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">«La nostra bimba di sei mesi si svegliava ogni ora da mesi. Dalla prima notte Beatrice ha dormito serenamente senza risvegli, con addormentamenti dolci e pisolini regolari durante il giorno.»</p>
+        <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--color-divider);font-size:14px;color:var(--color-neutral-700)">Elisa, mamma di Beatrice (6 mesi)<br><span style="color:var(--color-accent-2-700);font-weight:600">Recensione verificata su Facebook</span></div>
+      </div>
+    </div>
+</section>
+<input type="radio" name="eta" id="eta-tutte" checked><input type="radio" name="eta" id="eta-0-8"><input type="radio" name="eta" id="eta-9-12"><input type="radio" name="eta" id="eta-13-23"><input type="radio" name="eta" id="eta-2anni"><input type="radio" name="eta" id="eta-nd">
+<div class="wrap filters">
 <nav class="themenav" aria-label="Temi delle recensioni"><a href="#risvegli">Risvegli notturni</a><a href="#braccio-seno">Si addormenta solo in braccio, al seno o cullato</a><a href="#pisolini">Pisolini brevi o solo a contatto</a><a href="#lettino">Dal lettone al lettino</a><a href="#gia-provato">Avevano già provato un altro percorso o un&#x27;altra consulente</a><a href="#generale">Altre storie di famiglie che hanno ritrovato il sonno</a></nav>
 </div>
 <div class="wrap agebar" role="group" aria-label="Filtra per età del bimbo"><span class="lbl">Età del bimbo:</span><label for="eta-tutte">Tutte le età</label><label for="eta-0-8">0-8 mesi</label><label for="eta-9-12">9-12 mesi</label><label for="eta-13-23">13-23 mesi</label><label for="eta-2anni">2 anni e più</label><label for="eta-nd">Età non indicata</label></div>
@@ -637,7 +822,7 @@
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
         <div style="font-family:var(--font-heading);color:var(--color-neutral-100);margin-bottom:4px">Risorse</div>
         <a href="https://masterclass.neonanna.it" style="color:var(--color-neutral-300);text-decoration:none">Videolezioni gratuite</a>
-        <a href="/testimonianze" style="color:var(--color-neutral-300);text-decoration:none">Testimonianze</a>
+        <a href="/recensioni" style="color:var(--color-neutral-300);text-decoration:none">Testimonianze</a>
         <a href="/metodo" style="color:var(--color-neutral-300);text-decoration:none">Il metodo</a>
         <a href="#" style="color:var(--color-neutral-300);text-decoration:none">Blog</a>
       </div>
@@ -654,5 +839,33 @@
   </footer>
 
 </div>
+<script>
+(function () {
+  var dialog = document.getElementById('vdialog');
+  var row = document.querySelector('.vrow');
+  var arrows = document.querySelector('.varrows');
+  arrows.hidden = false;
+  arrows.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (b) row.scrollBy({ left: b.dataset.dir * row.clientWidth * 0.8, behavior: 'smooth' });
+  });
+  if (!dialog.showModal) return;
+  var frame = dialog.querySelector('.vframe');
+  row.addEventListener('click', function (e) {
+    var a = e.target.closest('.video');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.id + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.getAttribute('aria-label');
+    f.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    frame.replaceChildren(f);
+    dialog.showModal();
+  });
+  dialog.querySelector('.vclose').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('close', function () { frame.replaceChildren(); });
+})();
+</script>
 </body>
 </html>

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Risvegli notturni: casi reali di famiglie | NeoNanna</title>
-<meta name="description" content="Storie di famiglie per età e problema: risvegli, seno, braccia, lettone, pisolini. Da dove sono partite e che cosa è cambiato.">
+<meta name="description" content="Storie di famiglie per età e problema: risvegli, allattamento, cullato, lettone, pisolini. Da dove sono partite e che cosa è cambiato.">
 <link rel="canonical" href="https://www.neonanna.it/casi-studio">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="NeoNanna">
 <meta property="og:title" content="Risvegli notturni: casi reali di famiglie | NeoNanna">
-<meta property="og:description" content="Storie di famiglie per età e problema: risvegli, seno, braccia, lettone, pisolini. Da dove sono partite e che cosa è cambiato.">
+<meta property="og:description" content="Storie di famiglie per età e problema: risvegli, allattamento, cullato, lettone, pisolini. Da dove sono partite e che cosa è cambiato.">
 <meta property="og:url" content="https://www.neonanna.it/casi-studio">
 <meta property="og:image" content="https://www.neonanna.it/assets/og-neonanna.jpg">
 <meta property="og:image:width" content="1200">
@@ -52,6 +52,33 @@
   body { margin: 0; }
   a { color: var(--color-accent-700); }
   a:hover { color: var(--color-accent-800); }
+  .cs-title{font-size:32px;line-height:1.15;text-align:center;margin:0 0 20px}
+  .cs-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+  .cs-tile{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:76px;padding:14px 16px;text-align:left;font-family:var(--font-body);border:1px solid var(--color-accent-300);border-radius:18px;background:var(--color-neutral-100);color:var(--color-accent-900);cursor:pointer}
+  .cs-tile:hover{border-color:var(--color-accent-700)}
+  .cs-name{font-weight:700;font-size:15px;line-height:1.3}
+  .cs-n{font-size:13px;color:var(--color-accent-700)}
+  .cs-tile[aria-pressed="true"]{background:var(--color-accent-700);border-color:var(--color-accent-700);color:var(--color-neutral-100)}
+  .cs-tile[aria-pressed="true"] .cs-n{color:var(--color-neutral-100)}
+  .cs-ages{display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 0}
+  .cs-lbl{font-size:14px;font-weight:700;color:var(--color-neutral-700)}
+  .cs-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:100%}
+  .cs-pill{flex:none;font-family:var(--font-body);font-size:14px;font-weight:600;padding:7px 15px;border-radius:999px;border:1px solid var(--color-accent-300);background:var(--color-neutral-100);color:var(--color-neutral-800);cursor:pointer}
+  .cs-pill[aria-pressed="true"]{background:var(--color-accent-900);border-color:var(--color-accent-900);color:var(--color-neutral-100)}
+  .cs-empty{font-style:italic;color:var(--color-neutral-700);text-align:center;margin:0 0 30px}
+  @media (max-width:860px){
+    .cs-title{font-size:26px}
+    .cs-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .cs-tile{min-height:68px;padding:12px 14px}
+    .cs-pills{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:100%;scrollbar-width:none}
+  }
+  .cs-floating{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:flex;gap:8px}
+  .cs-floating [hidden]{display:none}
+  .cs-floating a,.cs-floating button{font-family:var(--font-body);font-size:14px;font-weight:700;line-height:1.4;text-decoration:none;border-radius:999px;border:1px solid var(--color-accent-700);padding:11px 16px;box-shadow:var(--shadow-md);cursor:pointer}
+  .cs-floating a{background:var(--color-neutral-100);color:var(--color-accent-900)}
+  .cs-floating button{background:var(--color-accent-900);color:var(--color-neutral-100);border-color:var(--color-accent-900)}
+  .cs-title{scroll-margin-top:16px}
+  @media print{.cs-floating{display:none}}
 </style>
 </helmet>
 
@@ -91,12 +118,24 @@
   </section>
 
   <section style="max-width:1240px;margin:0 auto;padding:48px 40px 0">
-    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px">
-      <sc-for list="{{ filters }}" as="f" hint-placeholder-count="12">
-        <button type="button" onClick="{{ f.onPick }}" style="font-family:var(--font-body);font-size:14px;font-weight:600;padding:9px 18px;border-radius:999px;cursor:pointer;background:{{ f.bg }};color:{{ f.fg }};border:1px solid {{ f.bd }}" style-hover="border-color:var(--color-accent-700)">{{ f.label }}</button>
+    <h2 class="cs-title">Cosa succede a casa tua?</h2>
+    <div class="cs-tiles" role="group" aria-label="Filtra per situazione">
+      <sc-for list="{{ problems }}" as="f" hint-placeholder-count="8">
+        <button type="button" class="cs-tile" aria-pressed="{{ f.pressed }}" onClick="{{ f.onPick }}"><span class="cs-name">{{ f.label }}</span><span class="cs-n">{{ f.count }}</span></button>
       </sc-for>
     </div>
+    <div class="cs-ages" role="group" aria-label="Filtra per età del bimbo">
+      <span class="cs-lbl">Età del bimbo:</span>
+      <div class="cs-pills">
+        <sc-for list="{{ ages }}" as="g" hint-placeholder-count="5">
+          <button type="button" class="cs-pill" aria-pressed="{{ g.pressed }}" onClick="{{ g.onPick }}">{{ g.label }}</button>
+        </sc-for>
+      </div>
+    </div>
     <p style="font-size:14px;color:var(--color-neutral-700);margin:0 0 30px">{{ shown }} schede su {{ total }}</p>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <p class="cs-empty">Nessun caso con questa combinazione. Prova un'altra età o un'altra situazione.</p>
+    </sc-if>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
       <sc-for list="{{ cases }}" as="c" hint-placeholder-count="6">
         <div style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:38px;box-shadow:var(--shadow-md);display:flex;flex-direction:column">
@@ -719,11 +758,11 @@ class Component extends DCLogic {
       quote: "«Ci ha insegnato un metodo che ci permette tuttora di agire con fiducia anche in caso di imprevisti.»",
       credit: "Giulia, mamma di Michele (6 mesi) · recensione verificata su Facebook" }
   ];
-  state = { filter: "tutti" };
+  state = { problem: "tutti", age: "tutte" };
   static RETRIED = ["Virginia", "Giada", "Valerio", "Denisa", "Michela"];
   static PROBLEMS = [
-    ["seno", "Seno", /seno/i],
-    ["braccia", "Braccia", /braccio|braccia|cullar|fitball|marsupio/i],
+    ["seno", "Allattamento", /seno/i],
+    ["braccia", "Cullato", /braccio|braccia|cullar|fitball|marsupio/i],
     ["ciuccio", "Ciuccio", /ciuccio/i],
     ["lettone", "Lettone", /lettone|co-sleeping|letto con (la mamma|noi)/i],
     ["pisolini", "Pisolini", /pisolin|riposin|sonnellin|nanne diurne/i],
@@ -762,25 +801,40 @@ class Component extends DCLogic {
   }
   renderVals() {
     const all = this.enrich();
-    const f = this.state.filter;
-    const cases = f === "tutti" ? all : all.filter(c => c.keys.indexOf(f) >= 0);
-    const defs = [["tutti", "Tutti"], ["0-8", "0-8 mesi"], ["9-12", "9-12 mesi"], ["13-24", "13-23 mesi"], ["2anni", "2 anni e più"]]
+    const { problem, age } = this.state;
+    const has = (c, key, none) => key === none || c.keys.indexOf(key) >= 0;
+    const cases = all.filter(c => has(c, problem, "tutti") && has(c, age, "tutte"));
+    const problems = [["tutti", "Tutte le situazioni"]]
       .concat(Component.PROBLEMS.map(p => [p[0], p[1]]))
-      .concat([["ritentato", "Avevano già provato altro"]]);
-    const filters = defs.map(([id, label]) => {
-      const n = id === "tutti" ? all.length : all.filter(c => c.keys.indexOf(id) >= 0).length;
-      const on = f === id;
-      return {
-        id, label: label + " · " + n, active: on,
-        bg: on ? "var(--color-accent-700)" : "var(--color-neutral-100)",
-        fg: on ? "var(--color-neutral-100)" : "var(--color-neutral-800)",
-        bd: on ? "var(--color-accent-700)" : "var(--color-accent-300)",
-        onPick: () => this.setState({ filter: id })
-      };
-    });
-    return { cases, filters, shown: cases.length, total: all.length };
+      .concat([["ritentato", "Avevano già provato altro"]])
+      .map(([id, label]) => {
+        const n = all.filter(c => has(c, id, "tutti") && has(c, age, "tutte")).length;
+        return { label, count: n + (n === 1 ? " storia" : " storie"), pressed: String(problem === id), onPick: () => this.setState({ problem: id }) };
+      });
+    const ages = [["tutte", "Tutte le età"], ["0-8", "0-8 mesi"], ["9-12", "9-12 mesi"], ["13-24", "13-23 mesi"], ["2anni", "2 anni e più"]]
+      .map(([id, label]) => ({ label, pressed: String(age === id), onPick: () => this.setState({ age: id }) }));
+    return { cases, problems, ages, empty: cases.length === 0, shown: cases.length, total: all.length };
   }
 }
+</script>
+<script>
+(function () {
+  var box = document.createElement('div');
+  box.className = 'cs-floating';
+  box.innerHTML = '<a href="#top" hidden>\u2191 Torna su</a><button type="button" hidden>Torna ai filtri</button>';
+  var top = box.firstChild, back = box.lastChild;
+  document.body.appendChild(box);
+  back.addEventListener('click', function () {
+    document.querySelector('.cs-title').scrollIntoView();
+  });
+  function update() {
+    var filters = document.querySelector('.cs-ages'); /* rendered after load */
+    top.hidden = window.scrollY < window.innerHeight;
+    back.hidden = !filters || filters.getBoundingClientRect().bottom > 0;
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+})();
 </script>
 </body>
 </html>

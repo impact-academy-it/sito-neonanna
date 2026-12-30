@@ -10,6 +10,231 @@
       "source": "/testimonianze.html",
       "destination": "/recensioni",
       "statusCode": 301
+    },
+    {
+      "source": "/la-mia-storia",
+      "destination": "/chi-sono",
+      "statusCode": 301
+    },
+    {
+      "source": "/la-mia-storia/",
+      "destination": "/chi-sono",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/servizi/",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/approccio",
+      "destination": "/metodo",
+      "statusCode": 301
+    },
+    {
+      "source": "/approccio/",
+      "destination": "/metodo",
+      "statusCode": 301
+    },
+    {
+      "source": "/contatti",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/contatti/",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/prenota",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/prenota/",
+      "destination": "/percorso",
+      "statusCode": 301
+    },
+    {
+      "source": "/testimonianze/",
+      "destination": "/recensioni",
+      "statusCode": 301
+    },
+    {
+      "source": "/guida-gratuita",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/guida-gratuita/",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/home",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home/",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/masterclass-neonanna",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/masterclass-neonanna/",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-percorso-2",
+      "destination": "https://masterclass.neonanna.it/home-percorso-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-percorso-2/",
+      "destination": "https://masterclass.neonanna.it/home-percorso-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-2",
+      "destination": "https://masterclass.neonanna.it/home-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/home-2/",
+      "destination": "https://masterclass.neonanna.it/home-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video1",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video1",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video1/",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video1",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video1-517927",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video1",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video1-517927/",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video1",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video2",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video2",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video2/",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video2",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video3",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video3",
+      "statusCode": 301
+    },
+    {
+      "source": "/mamma-aiutami-a-dormire-video3/",
+      "destination": "https://masterclass.neonanna.it/mamma-aiutami-a-dormire-video3",
+      "statusCode": 301
+    },
+    {
+      "source": "/intervista-neonanna",
+      "destination": "https://masterclass.neonanna.it/intervista-neonanna",
+      "statusCode": 301
+    },
+    {
+      "source": "/intervista-neonanna/",
+      "destination": "https://masterclass.neonanna.it/intervista-neonanna",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-video-1",
+      "destination": "https://masterclass.neonanna.it/feedback-video-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-video-1/",
+      "destination": "https://masterclass.neonanna.it/feedback-video-1",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-video-2",
+      "destination": "https://masterclass.neonanna.it/feedback-video-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/feedback-video-2/",
+      "destination": "https://masterclass.neonanna.it/feedback-video-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/prenotazione-neonanna",
+      "destination": "https://masterclass.neonanna.it/prenotazione-neonanna",
+      "statusCode": 301
+    },
+    {
+      "source": "/prenotazione-neonanna/",
+      "destination": "https://masterclass.neonanna.it/prenotazione-neonanna",
+      "statusCode": 301
+    },
+    {
+      "source": "/contatto-whatsapp-percorso-2",
+      "destination": "https://masterclass.neonanna.it/contatto-whatsapp-percorso-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/contatto-whatsapp-percorso-2/",
+      "destination": "https://masterclass.neonanna.it/contatto-whatsapp-percorso-2",
+      "statusCode": 301
+    },
+    {
+      "source": "/offerta-novembre",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/offerta-novembre/",
+      "destination": "https://masterclass.neonanna.it/",
+      "statusCode": 301
+    },
+    {
+      "source": "/perche-dovrei-affidarmi-a-una-consulente-pediatrica-del-sonno/",
+      "destination": "/perche-dovrei-affidarmi-a-una-consulente-pediatrica-del-sonno",
+      "statusCode": 301
+    },
+    {
+      "source": "/per-quale-ragione-il-mio-bambino-fatica-ad-addormentarsi-la-sera-e-si-sveglia-continuamente-durante-la-notte/",
+      "destination": "/per-quale-ragione-il-mio-bambino-fatica-ad-addormentarsi-la-sera-e-si-sveglia-continuamente-durante-la-notte",
+      "statusCode": 301
+    },
+    {
+      "source": "/quanto-e-importante-il-sonno-per-un-bambino/",
+      "destination": "/quanto-e-importante-il-sonno-per-un-bambino",
+      "statusCode": 301
     }
   ]
 }

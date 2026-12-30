@@ -19,7 +19,13 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script src="./support.js"></script>
+<script defer src="./support.js"></script>
+<style>
+  /* until support.js has drawn the page, keep the content visible (no blank screen) */
+  html body x-dc{display:block!important}
+  x-dc sc-if{display:contents}
+  x-dc sc-for,x-dc sc-if[hint-placeholder-val="{{ false }}"],x-dc .cs-count{display:none!important}
+</style>
 </head>
 <body>
 <x-dc>
@@ -74,6 +80,7 @@
         <a href="/casi-studio" style="color:var(--color-text);text-decoration:none">Casi studio</a>
         <a href="/recensioni" style="color:var(--color-text);text-decoration:none">Recensioni</a>
         <a href="/libro" style="color:var(--color-text);text-decoration:none">Il libro</a>
+        <a href="/blog" style="color:var(--color-text);text-decoration:none">Blog</a>
         <a href="/faq" style="color:var(--color-text);text-decoration:none">FAQ</a>
       </nav>
       <a href="https://masterclass.neonanna.it" class="btn btn-primary site-nav-cta" style="font-size:15px;border-radius:999px;padding:12px 22px;white-space:nowrap">Videolezioni gratuite</a>
@@ -84,6 +91,11 @@
     <div style="font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:16px">Accompagnamento del sonno · 6 mesi – 6 anni</div>
     <h1 style="font-size:52px;line-height:1.08;margin:0 0 20px;max-width:22ch">Tre settimane di lavoro insieme, fino al risultato</h1>
     <p style="font-size:19px;line-height:1.55;color:var(--color-neutral-800);max-width:62ch;margin:0 0 16px">Tre settimane di lavoro insieme — e se serve più tempo, resto comunque con voi fino al risultato. È la mia garanzia, e nessun'altra consulente in Italia la offre.</p>
+    <ul style="list-style:none;padding:0;margin:8px 0 16px;display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.5;max-width:52ch;color:var(--color-neutral-800)">
+      <li><strong>Competenza:</strong> certificata Sleep Sense Academy, autrice del libro <a href="/libro">«Mamma, aiutami a dormire!»</a>, oltre 200 famiglie seguite.</li>
+      <li><strong>Le famiglie raccontano:</strong> <a href="/recensioni">oltre 80 recensioni scritte e 20 video testimonianze</a>.</li>
+      <li><strong>Al tuo fianco fino al risultato:</strong> se dopo tre settimane il risultato non è arrivato, continuo a seguirvi senza costi aggiuntivi finché il problema non è risolto.</li>
+    </ul>
     <a href="/percorso" style="display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;text-decoration:none;color:var(--color-accent-700);margin-top:8px">← Torna ai due percorsi</a>
   </section>
 
@@ -214,7 +226,7 @@
         <a href="https://masterclass.neonanna.it" style="color:var(--color-neutral-300);text-decoration:none">Videolezioni gratuite</a>
         <a href="/recensioni" style="color:var(--color-neutral-300);text-decoration:none">Recensioni</a>
         <a href="/metodo" style="color:var(--color-neutral-300);text-decoration:none">Il metodo</a>
-        <a href="#" style="color:var(--color-neutral-300);text-decoration:none">Blog</a>
+        <a href="/blog" style="color:var(--color-neutral-300);text-decoration:none">Blog</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
         <div style="font-family:var(--font-heading);color:var(--color-neutral-100);margin-bottom:4px">Seguimi</div>

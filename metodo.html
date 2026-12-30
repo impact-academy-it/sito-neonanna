@@ -19,7 +19,13 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<script src="./support.js"></script>
+<script defer src="./support.js"></script>
+<style>
+  /* until support.js has drawn the page, keep the content visible (no blank screen) */
+  html body x-dc{display:block!important}
+  x-dc sc-if{display:contents}
+  x-dc sc-for,x-dc sc-if[hint-placeholder-val="{{ false }}"],x-dc .cs-count{display:none!important}
+</style>
 </head>
 <body>
 <x-dc>
@@ -74,6 +80,7 @@
         <a href="/casi-studio" style="color:var(--color-text);text-decoration:none">Casi studio</a>
         <a href="/recensioni" style="color:var(--color-text);text-decoration:none">Recensioni</a>
         <a href="/libro" style="color:var(--color-text);text-decoration:none">Il libro</a>
+        <a href="/blog" style="color:var(--color-text);text-decoration:none">Blog</a>
         <a href="/faq" style="color:var(--color-text);text-decoration:none">FAQ</a>
       </nav>
       <a href="https://masterclass.neonanna.it" class="btn btn-primary site-nav-cta" style="font-size:15px;border-radius:999px;padding:12px 22px;white-space:nowrap">Videolezioni gratuite</a>
@@ -107,6 +114,11 @@
         <p style="margin:0;font-size:16px;color:var(--color-neutral-800)">Tuo figlio sa addormentarsi in autonomia e dorme tranquillo fino al mattino.</p>
       </div>
     </div>
+    <h2 style="font-size:34px;line-height:1.15;margin:48px 0 16px">Un metodo costruito sulla vostra famiglia</h2>
+    <p style="font-size:18px;line-height:1.6;max-width:70ch;margin:0 0 14px">Il metodo NeoNanna parte da una convinzione semplice: nessun bambino è «da aggiustare». Il percorso serve a creare le condizioni perché tuo figlio possa usare le sue capacità. Il genitore resta presente e accompagna il cambiamento: le proteste sono normali e fanno parte della crescita, l'abbandono no.</p>
+    <p style="font-size:18px;line-height:1.6;max-width:70ch;margin:0 0 14px">Ogni piano nasce dalla vostra vita, non da un manuale: età, carattere, allattamento, lavoro, fratelli. Per questo ricevi un piano scritto su misura, con routine, orari e cosa fare a ogni risveglio, e non una lista di consigli uguale per tutti.</p>
+    <p style="font-size:18px;line-height:1.6;max-width:70ch;margin:0 0 14px">Il momento difficile arriva quasi sempre. Per questo non ti mando un piano e basta: ogni giorno correggiamo la rotta insieme e, nel percorso da 6 mesi a 6 anni, resto accanto a te finché il risultato non arriva.</p>
+    <p style="font-size:18px;line-height:1.6;max-width:70ch;margin:0 0 14px">Sono Debora Azzalin, consulente pediatrica del sonno, certificata Sleep Sense Academy. Lavoro con famiglie con bimbi da 0 a 6 anni: <a href="/percorso-neonati">Percorso Neonati</a> da 0 a 5 mesi e <a href="/accompagnamento-sonno">Accompagnamento del sonno</a> da 6 mesi a 6 anni. <a href="/recensioni">Leggi le recensioni delle famiglie</a> oppure <a href="/casi-studio">guarda i casi studio</a>.</p>
   </section>
 
   <section style="max-width:1240px;margin:88px auto 0;padding:0 40px 96px">
@@ -139,7 +151,7 @@
         <a href="https://masterclass.neonanna.it" style="color:var(--color-neutral-300);text-decoration:none">Videolezioni gratuite</a>
         <a href="/recensioni" style="color:var(--color-neutral-300);text-decoration:none">Recensioni</a>
         <a href="/metodo" style="color:var(--color-neutral-300);text-decoration:none">Il metodo</a>
-        <a href="#" style="color:var(--color-neutral-300);text-decoration:none">Blog</a>
+        <a href="/blog" style="color:var(--color-neutral-300);text-decoration:none">Blog</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">
         <div style="font-family:var(--font-heading);color:var(--color-neutral-100);margin-bottom:4px">Seguimi</div>

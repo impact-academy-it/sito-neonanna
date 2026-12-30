@@ -204,7 +204,15 @@
 @media (max-width: 860px) { .garanzia-box { padding:28px 22px; } section:has(> .garanzia-box) { padding-left:20px !important; padding-right:20px !important; } }
 
 /* video in home: stessa scheda della pagina Recensioni */
-.hv { display:flex; min-width:0; }
+.hv-row { display:flex; align-items:stretch; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 4px 18px; scrollbar-width:none; }
+.hv-row::-webkit-scrollbar { display:none; }
+.hv { display:flex; min-width:0; flex:0 0 208px; scroll-snap-align:start; }
+.hv-arrows { display:flex; justify-content:flex-end; gap:8px; margin:-20px 0 8px; }
+.hv-arrows button { width:44px; height:44px; border-radius:999px; border:1px solid var(--color-accent-300); background:var(--color-neutral-100); color:var(--color-accent-700); font-size:18px; cursor:pointer; }
+.hv-hint { display:flex; align-items:center; gap:8px; margin:2px auto 30px; padding:10px 16px; border:0; background:none; font:inherit; font-size:14px; font-weight:600; color:var(--color-accent-700); cursor:pointer; }
+.hv-hint span { display:inline-block; font-size:18px; line-height:1; animation:hvhint 1.6s ease-in-out infinite; }
+@keyframes hvhint { 50% { transform:translateX(7px); } }
+@media (prefers-reduced-motion:reduce) { .hv-hint span { animation:none; } }
 .hv-card { display:flex; flex-direction:column; width:100%; padding:0; text-align:left; font-family:inherit; cursor:pointer; background:var(--color-neutral-100); border:1px solid var(--color-accent-300); border-radius:16px; overflow:hidden; color:#33251f; box-shadow:0 4px 14px rgba(125,68,56,.1); }
 .hv-card:hover { border-color:var(--color-accent-700); }
 .hv-ph { position:relative; display:block; width:100%; aspect-ratio:660/670; }
@@ -214,6 +222,9 @@
 .hv-q { display:block; font-family:var(--font-heading); font-weight:500; font-size:16px; line-height:1.22; margin-bottom:8px; }
 .hv-cr { display:block; margin-top:auto; padding-top:6px; border-top:1px solid var(--color-accent-300); font-size:12.5px; line-height:1.3; font-weight:500; color:#7d4438; }
 @media (max-width: 860px) {
+  .hv-row { gap:10px; }
+  .hv { flex-basis:41vw; }
+  .hv-arrows { display:none; }
   .hv-cue { font-size:9.5px; top:5px; right:5px; padding:2px 6px 2px 5px; }
   .hv-tx { padding:8px 8px 6px; }
   .hv-q { font-size:14.5px; }

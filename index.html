@@ -286,7 +286,8 @@
       <a href="/recensioni" style="font-size:16px;font-weight:700;color:var(--color-accent-700);text-decoration:none;white-space:nowrap">Leggi tutte le recensioni →</a>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:26px">
+    <div class="hv-arrows"><button type="button" onClick="{{ videoPrev }}" aria-label="Video precedenti">←</button><button type="button" onClick="{{ videoNext }}" aria-label="Video successivi">→</button></div>
+    <div class="hv-row">
       <sc-for list="{{ videos }}" as="v" hint-placeholder-count="10">
         <div class="hv">
           <button type="button" class="hv-card" onClick="{{ v.onPlay }}" aria-label="Guarda la video testimonianza di {{ v.name }}">
@@ -305,6 +306,7 @@
         </div>
       </sc-for>
     </div>
+    <button type="button" class="hv-hint" onClick="{{ videoHint }}">Scorri per vedere gli altri video <span aria-hidden="true">→</span></button>
 
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
       <div class="card" style="background:var(--color-neutral-100);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px">
@@ -568,8 +570,13 @@ class Component extends DCLogic {
       onPlay: () => this.setState({ playing: id }),
       onClose: () => this.setState({ playing: null })
     }));
+    const row = () => document.querySelector("#dc-root .hv-row");
+    const move = (dir) => { const r = row(); r.scrollBy({ left: dir * r.clientWidth * 0.8, behavior: "smooth" }); };
     return {
       videos,
+      videoPrev: () => move(-1),
+      videoNext: () => move(1),
+      videoHint: () => { const r = row(); if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 5) r.scrollTo({ left: 0, behavior: "smooth" }); else move(1); },
       showPressStrip: this.props.showPressStrip ?? true
     };
   }

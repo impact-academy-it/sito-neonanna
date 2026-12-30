@@ -194,3 +194,11 @@
   .passo p { grid-column:1 / -1; margin:0 !important; }
 }
 @media (max-width: 860px) { div:has(> img[src$="debora-storia.jpg"]) { margin-bottom:28px; } }
+
+/* fascia della garanzia */
+.garanzia-box { background:var(--color-accent-2-200); border-radius:var(--radius-lg); padding:52px 56px; }
+.garanzia-box h2 { font-size:36px; line-height:1.18; max-width:26ch; margin:0 0 16px; }
+.garanzia-box p { font-size:18px; color:var(--color-neutral-800); max-width:62ch; margin:0 0 12px; }
+.garanzia-box small { font-size:14px; color:var(--color-neutral-700); }
+.garanzia-box a { display:inline-block; margin-top:8px; font-size:17px; font-weight:700; color:var(--color-accent-700); }
+@media (max-width: 860px) { .garanzia-box { padding:28px 22px; } section:has(> .garanzia-box) { padding-left:20px !important; padding-right:20px !important; } }

@@ -235,6 +235,31 @@
       "source": "/quanto-e-importante-il-sonno-per-un-bambino/",
       "destination": "/quanto-e-importante-il-sonno-per-un-bambino",
       "statusCode": 301
+    },
+    {
+      "source": "/routine-della-nanna-come-costruirla/",
+      "destination": "/routine-della-nanna-come-costruirla",
+      "statusCode": 301
+    },
+    {
+      "source": "/bambino-si-addormenta-solo-al-seno-o-in-braccio/",
+      "destination": "/bambino-si-addormenta-solo-al-seno-o-in-braccio",
+      "statusCode": 301
+    },
+    {
+      "source": "/regressione-del-sonno-4-mesi-8-mesi-18-mesi/",
+      "destination": "/regressione-del-sonno-4-mesi-8-mesi-18-mesi",
+      "statusCode": 301
+    },
+    {
+      "source": "/bambino-non-vuole-dormire-nel-lettino-dal-lettone/",
+      "destination": "/bambino-non-vuole-dormire-nel-lettino-dal-lettone",
+      "statusCode": 301
+    },
+    {
+      "source": "/pisolini-brevi-e-finestre-di-veglia/",
+      "destination": "/pisolini-brevi-e-finestre-di-veglia",
+      "statusCode": 301
     }
   ]
 }

@@ -73,12 +73,14 @@
 
   /* headings sized for desktop are too large on narrow screens */
   h1, .hero-title { font-size: 34px !important; line-height: 1.15 !important; }
-  h1.eyebrow-h1 { font-size: 18px !important; line-height: 1.4 !important; }
+  h1.eyebrow-h1 { font-size: 13px !important; line-height: 1.4 !important; }
   h2 { font-size: 26px !important; line-height: 1.18 !important; }
 
   /* oversized hero/portrait photos take too much vertical space on mobile */
   img[style*="height:600px"], img[style*="height: 600px"] { height: 300px !important; }
   img[style*="height:520px"], img[style*="height: 520px"] { height: 280px !important; }
+  img[data-foto="storia"] { height: auto !important; aspect-ratio: 1200 / 1313; }
+  img[src$="debora-percorso-cameretta.jpg"] { height: 340px !important; }
 
   /* press-logo strip forced a minimum width wider than the screen; flex:1's
      0% basis was leaving it almost no room next to the paragraph beside it */
@@ -170,3 +172,25 @@
     padding: 22px !important;
   }
 }
+
+/* punti di forza: un solo riquadro diviso in parti */
+.punti { list-style:none; padding:0; margin:0; display:grid; grid-auto-flow:column; grid-auto-columns:1fr; background:var(--color-neutral-100); border:1px solid var(--color-accent-300); border-radius:var(--radius-lg); font-size:15px; line-height:1.55; color:var(--color-neutral-800); }
+.punti li { padding:20px 24px; }
+.punti li + li { border-left:1px solid var(--color-accent-300); }
+@media (max-width: 860px) {
+  section:has(> .punti) { padding-left:20px !important; padding-right:20px !important; }
+  .punti { grid-auto-flow:row; margin-top:12px; font-size:14px; line-height:1.45; }
+  .punti li { padding:13px 18px; }
+  .punti li + li { border-left:0; border-top:1px solid var(--color-accent-300); }
+}
+
+/* telefono: numero e titolo sulla stessa riga, testo sotto a tutta larghezza */
+@media (max-width: 860px) {
+  .passo { display:grid !important; grid-template-columns:auto 1fr !important; column-gap:12px !important; row-gap:8px !important; align-items:center !important; align-content:start; }
+  .passo.card, .passo[style*="padding"] { padding:18px 18px !important; }
+  .passo > div:first-child { grid-column:1; width:34px !important; height:34px !important; font-size:14px !important; margin:0 !important; }
+  .passo > div + div { display:contents; }
+  .passo h4 { grid-column:2; margin:0 !important; font-size:18px !important; line-height:1.25 !important; }
+  .passo p { grid-column:1 / -1; margin:0 !important; }
+}
+@media (max-width: 860px) { div:has(> img[src$="debora-storia.jpg"]) { margin-bottom:28px; } }

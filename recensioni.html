@@ -127,7 +127,7 @@
   .rec .nnv-tx{display:flex;flex-direction:column;flex:1;padding:10px 10px 8px}
   .rec .nnv-q{font-family:var(--font-heading);font-weight:500;font-size:17.5px;line-height:1.2;margin-bottom:8px}
   .rec .nnv-long{font-size:15.5px}
-  .rec .nnv-cr{display:block;margin-top:auto;height:41px;padding-top:6px;border-top:1px solid var(--color-accent-300);font-size:13px;line-height:1.28;font-weight:500;color:#7d4438}
+  .rec .nnv-cr{display:block;margin-top:auto;padding-top:6px;border-top:1px solid var(--color-accent-300);font-size:13px;line-height:1.28;font-weight:500;color:#7d4438}
   .rec .nnv-crlong{font-size:12px}
   @media (max-width:600px){
     .rec .vrow{gap:10px}
@@ -138,14 +138,13 @@
     .rec .nnv-q{font-size:15px}
     .rec .nnv-long{font-size:13px}
     .rec .nnv-crlong{font-size:10px}
-    .rec .nnv-cr{height:50px;padding-top:5px;font-size:11.5px}
+    .rec .nnv-cr{padding-top:5px;font-size:11.5px}
   }
   .rec .vhint{display:flex;align-items:center;gap:8px;margin:2px auto 0;padding:10px 16px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--color-accent-700);cursor:pointer}
   .rec .vhint span{display:inline-block;font-size:18px;line-height:1;animation:vhint 1.6s ease-in-out infinite}
   @keyframes vhint{50%{transform:translateX(7px)}}
   @media (prefers-reduced-motion:reduce){ .rec .vhint span{animation:none} }
   @media print{ .rec .vhint{display:none} }
-  @media (max-width:359px){ .rec .nnv-cr{height:62px} }
   .vdialog{border:0;padding:0;background:transparent;overflow:visible;width:min(420px,calc(100vw - 48px),calc(82vh * 9 / 16))}
   .vdialog::backdrop{background:rgba(51,37,31,.92)}
   .vframe{aspect-ratio:9/16;border-radius:var(--radius-lg);overflow:hidden;background:#000}
@@ -753,7 +752,7 @@
   <footer style="background:var(--color-neutral-900);color:var(--color-neutral-300);padding:64px 40px 32px">
     <div style="max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px">
       <div>
-        <img src="assets/logo-neonanna-icon.png" alt="NeoNanna" style="height:64px;width:auto;background:var(--color-neutral-100);border-radius:var(--radius-md);padding:8px 12px">
+        <a href="/" style="display:inline-block" aria-label="NeoNanna, torna alla home"><img src="assets/logo-neonanna-icon.png" alt="NeoNanna" style="height:64px;width:auto;background:var(--color-neutral-100);border-radius:var(--radius-md);padding:8px 12px"></a>
         <p style="font-size:15px;margin-top:18px;max-width:34ch">Debora Azzalin — Consulente del Sonno Infantile certificata Sleep Sense Academy. Il modo dolce di dormire.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:10px;font-size:15px">

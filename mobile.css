@@ -202,3 +202,26 @@
 .garanzia-box small { font-size:14px; color:var(--color-neutral-700); }
 .garanzia-box a { display:inline-block; margin-top:8px; font-size:17px; font-weight:700; color:var(--color-accent-700); }
 @media (max-width: 860px) { .garanzia-box { padding:28px 22px; } section:has(> .garanzia-box) { padding-left:20px !important; padding-right:20px !important; } }
+
+/* video in home: stessa scheda della pagina Recensioni */
+.hv { display:flex; min-width:0; }
+.hv-card { display:flex; flex-direction:column; width:100%; padding:0; text-align:left; font-family:inherit; cursor:pointer; background:var(--color-neutral-100); border:1px solid var(--color-accent-300); border-radius:16px; overflow:hidden; color:#33251f; box-shadow:0 4px 14px rgba(125,68,56,.1); }
+.hv-card:hover { border-color:var(--color-accent-700); }
+.hv-ph { position:relative; display:block; width:100%; aspect-ratio:660/670; }
+.hv-ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 40%; }
+.hv-cue { position:absolute; top:7px; right:7px; display:flex; align-items:center; gap:4px; background:rgba(255,252,250,.92); color:#7d4438; font-size:10.5px; font-weight:600; line-height:1.3; padding:3px 8px 3px 6px; border-radius:999px; }
+.hv-tx { display:flex; flex-direction:column; flex:1; width:100%; box-sizing:border-box; padding:10px 10px 8px; }
+.hv-q { display:block; font-family:var(--font-heading); font-weight:500; font-size:16px; line-height:1.22; margin-bottom:8px; }
+.hv-cr { display:block; margin-top:auto; padding-top:6px; border-top:1px solid var(--color-accent-300); font-size:12.5px; line-height:1.3; font-weight:500; color:#7d4438; }
+@media (max-width: 860px) {
+  .hv-cue { font-size:9.5px; top:5px; right:5px; padding:2px 6px 2px 5px; }
+  .hv-tx { padding:8px 8px 6px; }
+  .hv-q { font-size:14.5px; }
+  .hv-cr { font-size:11.5px; }
+  /* i tre numeri su una riga */
+  div:has(> .numeri) { padding-left:20px !important; padding-right:20px !important; }
+  .numeri { flex-wrap:nowrap !important; gap:12px !important; justify-content:space-between; }
+  .numeri > div { min-width:0; }
+  .numeri > div > div:first-child { font-size:clamp(20px,6.6vw,30px) !important; white-space:nowrap; }
+  .numeri > div > div:last-child { font-size:11.5px !important; line-height:1.35; margin-top:4px; }
+}

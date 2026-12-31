@@ -21,6 +21,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.neonanna.it/#website", "url": "https://www.neonanna.it/", "name": "NeoNanna", "inLanguage": "it"}, {"@type": "Organization", "@id": "https://www.neonanna.it/#org", "name": "NeoNanna", "url": "https://www.neonanna.it/", "logo": "https://www.neonanna.it/assets/logo-neonanna-icon.png", "sameAs": ["https://www.facebook.com/NeoNannaDolceDormire", "https://instagram.com/debora_neonanna", "https://www.youtube.com/@debora_neonanna"], "founder": {"@type": "Person", "name": "Debora Azzalin", "jobTitle": "Consulente del Sonno Infantile", "url": "https://www.neonanna.it/chi-sono", "@id": "https://www.neonanna.it/chi-sono#debora"}}]}</script>
+<script defer src="./assets/vendor/react-18.3.1.production.min.js"></script>
+<script defer src="./assets/vendor/react-dom-18.3.1.production.min.js"></script>
 <script defer src="./support.js"></script>
 <style>
   /* until support.js has drawn the page, keep the content visible (no blank screen) */
@@ -35,8 +37,7 @@
 <link rel="stylesheet" href="_ds/organic-4025a648-f606-4133-8b17-8c0d12034af1/styles.css">
 <link rel="stylesheet" href="mobile.css">
 <script src="_ds/organic-4025a648-f606-4133-8b17-8c0d12034af1/_ds_bundle.js"></script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Playfair+Display:wght@500;600&amp;family=Lora:wght@500;600&amp;family=Marcellus&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Spectral:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
   :root {
     --font-heading: "Playfair Display", Georgia, serif; --font-heading-weight: 600;
@@ -94,7 +95,7 @@
 
   <section style="max-width:1240px;margin:0 auto;padding:80px 40px 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center">
     <div>
-      <h1 class="eyebrow-h1" style="font-family:var(--font-body);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 16px">Debora Azzalin <br>consulente pediatrica del sonno</h1>
+      <h1 class="eyebrow-h1" style="font-family:var(--font-body);font-size:13px;line-height:1.4;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700);margin:0 0 16px">Debora Azzalin, <span style="display:block">consulente pediatrica del sonno</span></h1>
       <p class="hero-title" style="font-family:var(--font-heading);font-weight:600;color:#7d4438;letter-spacing:-0.005em;font-size:58px;line-height:1.06;margin:0 0 18px;max-width:20ch">Ritrova il riposo e la gioia della maternità</p>
       <p style="font-size:22px;line-height:1.5;max-width:40ch;color:#7d4438;margin-bottom:14px">Tuo figlio può dormire. E tu con lui.</p>
       <p style="font-size:19px;line-height:1.55;max-width:46ch;color:var(--color-neutral-800)">Risvegli continui, addormentamenti infiniti, <br>pisolini solo in braccio...<br>Non sei tu che sbagli. <br>E il tuo bimbo non è difficile. <br>Semplicemente ti manca la giusta guida. <br>In 3 videolezioni gratuite ti mostro da dove partire, anche stanotte.</p>
@@ -104,6 +105,11 @@
           <p style="font-size:14px;color:var(--color-neutral-700);margin:0;text-align:center">Gratuite, senza impegno. Guardale quando vuoi.</p>
         </div>
       </div>
+      <ul class="punti punti-colonna" style="margin-top:28px">
+        <li><strong>Competenza:</strong> certificata Sleep Sense Academy, autrice del libro <a href="/libro">«Mamma, aiutami a dormire!»</a>, oltre 200 famiglie seguite.</li>
+        <li><strong>Le famiglie raccontano:</strong> <a href="/recensioni">oltre 80 recensioni scritte e oltre 30 video testimonianze</a>.</li>
+        <li><strong>Al tuo fianco fino al risultato:</strong> nel percorso da 6 mesi a 6 anni, se dopo tre settimane il risultato non è arrivato, continuo a seguirvi senza costi aggiuntivi finché il problema non è risolto.</li>
+      </ul>
     </div>
     <div style="position:relative">
       <div style="position:absolute;inset:-26px -18px auto auto;width:220px;height:220px;border-radius:999px;background:var(--color-accent-2-200);z-index:0"></div>
@@ -120,14 +126,6 @@
         <div><div style="font-family:var(--font-heading);font-size:34px;line-height:1">NeoNanna®</div><div style="font-size:14px;color:var(--color-neutral-700);max-width:30ch">garanzia di risultato unica in Italia</div></div>
       </div>
     </div>
-  </section>
-
-  <section style="max-width:1240px;margin:0 auto;padding:48px 40px 0">
-    <ul class="punti">
-      <li><strong>Competenza:</strong> certificata Sleep Sense Academy, autrice del libro <a href="/libro">«Mamma, aiutami a dormire!»</a>, oltre 200 famiglie seguite.</li>
-      <li><strong>Le famiglie raccontano:</strong> <a href="/recensioni">oltre 80 recensioni scritte e oltre 30 video testimonianze</a>.</li>
-      <li><strong>Al tuo fianco fino al risultato:</strong> nel percorso da 6 mesi a 6 anni, se dopo tre settimane il risultato non è arrivato, continuo a seguirvi senza costi aggiuntivi finché il problema non è risolto.</li>
-    </ul>
   </section>
 
   <section style="max-width:1240px;margin:0 auto;padding:88px 40px 0">
@@ -460,8 +458,8 @@
       </div>
     </div>
     <div style="max-width:1240px;margin:44px auto 0;padding-top:22px;border-top:1px solid color-mix(in srgb,#fff 14%,transparent);display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--color-neutral-400)">
-      <span>© 2026 NeoNanna — Debora Azzalin. C.F. ZZLDBR84S56B563Y</span>
-      <span>Privacy · Cookie · Sleep Sense® è un metodo registrato, utilizzato su licenza dai consulenti certificati.</span>
+      <span>© 2026 NeoNanna — Debora Azzalin · Impact Academy S.L., NIF B24784662</span>
+      <span><a href="https://masterclass.neonanna.it/privacy" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Privacy</a> · <a href="https://masterclass.neonanna.it/termini" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Termini</a> · <a href="/cookie-e-servizi-esterni" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cookie e servizi esterni</a> · Sleep Sense® è un metodo registrato, utilizzato su licenza dai consulenti certificati.</span>
     </div>
   </footer>
 
@@ -548,6 +546,27 @@ class Component extends DCLogic {
     });
   }
   static VIDEOS = [
+    ["O70GxMAuDlk", "Denisa, mamma di Ginevra (6 mesi)", "Dopo la prima notte Ginevra non si è più svegliata", "denisa-ginevra"],
+    ["SYPh_TbJmJc", "Beatrice, mamma di Sebastiano (9 mesi)", "Già dalla seconda notte le cose sono cambiate", "beatrice-sebastiano"],
+    ["mntmaITw9Cc", "Elisa, mamma di Beatrice (6 mesi)", "Dalla terza notte Beatrice ha imparato a dormire 10-11 ore di fila", "elisa-beatrice"],
+    ["lyr9sAbJYRM", "Chiara e Fabio, genitori di Sebastian (8 mesi)", "Finalmente Sebastian dormiva anche 12 ore filate", "chiara-fabio-sebastian"],
+    ["zNXqnrV_FzA", "Francesca, mamma di Alice (7 mesi)", "Alice ha iniziato a dormire per dieci, undici, anche dodici ore di seguito", "francesca-alice"],
+    ["04FknXtUQpk", "Robyn, mamma di Lars (13 mesi)", "Dopo tre giorni Lars dormiva nella sua stanza da solo", "robyn-lars"],
+    ["FEZDOYo5UPU", "Jenny, mamma di Nicolò (10 mesi)", "Nel giro di una settimana nessun risveglio notturno", "jenny-nicolo"],
+    ["K9erRz3RBcQ", "Maurizia, mamma di Ethan (6 mesi)", "Ethan dorme dieci ore a notte", "maurizia-ethan"],
+    ["oWBOM3eLu_Y", "Francesca, mamma di Gregorio (6 mesi)", "Ha dormito tutta la notte", "francesca-gregorio"],
+    ["nmbHdps2Kbg", "Valeria, psicologa e mamma di Marcello (2 anni e mezzo)", "Si addormentava da solo e dormiva tutta la notte", "valeria-marcello"],
+    ["YU87lI71AGg", "Valentina, mamma di Filippo (9 mesi)", "Ha funzionato veramente dal primo giorno", "valentina-filippo"],
+    ["I9wJ_28ObvU", "Tania, mamma di Greta (7 mesi)", "Adesso Greta riesce ad addormentarsi da sola", "tania-greta"],
+    ["KvMqElli-YE", "Elisa ed Enrico, genitori di Leone (7 mesi)", "Dal secondo e terzo giorno Leone ha iniziato a dormire, ci sono cambiate le vite", "elisa-leone"],
+    ["2aolk9djTpk", "Chiara, mamma di Celeste (8 mesi)", "Dal terzo giorno siamo rimasti scioccati", "chiara-celeste"],
+    ["C5YuRX6Qbrs", "Vanessa e Riccardo, genitori di Martina (7 mesi)", "Ha dormito per tutta la notte", "vanessa-riccardo-martina"],
+    ["UGA1cGSaJcw", "Vittoria, mamma di Olimpia (14 mesi)", "Abbiamo dormito più di 5 ore di fila", "vittoria-olimpia"],
+    ["Dpz1N3GwnFc", "Deborah, mamma di Giada Sole (18 mesi)", "Sono le 8 di sera e tutte e due le mie bambine stanno dormendo", "deborah-giada-sole"],
+    ["8SThawr7h9E", "Manuela, mamma di Gaia (11 mesi)", "La nostra vita è veramente cambiata", "manuela-gaia"],
+    ["DYt7K974orM", "Simona, mamma di Samuele (6 mesi)", "I risvegli sono diminuiti tantissimo", "simona-samuele"],
+    ["BtrbdkE-DwU", "Barbara, mamma di Jacopo (6 mesi)", "Adesso si sveglia sereno nel suo lettino", "barbara-jacopo"],
+    ["rya-UE8s91g", "Veronica, mamma di Pietro (18 mesi)", "Debora ci ha semplicemente salvati", "veronica-pietro"],
     ["411lPNR53y8", "Veronica, mamma di Sofia (7 mesi)", "Ha iniziato a dormire fin dalla prima notte", "veronica-sofia"],
     ["GxquK2aYAEI", "Elena, mamma di Nicolò (8 mesi)", "Una svolta nella nostra esperienza come genitori", "elena-nicolo"],
     ["Zhz5Zw1faLg", "Tiziana, mamma di Emma (6 mesi)", "La mia bambina dorme 11 ore a notte", "tiziana-emma"],
